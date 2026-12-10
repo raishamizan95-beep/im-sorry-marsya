@@ -5,178 +5,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ❤️</title>
+<title>A Letter For You ❤️</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-
-body {
-    min-height: 100vh;
-    font-family: Georgia, serif;
-    background: linear-gradient(135deg, #160d18, #301629, #160d18);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+html {
+    min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 40px 20px;
+    scroll-behavior: smooth;
 }
 
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #ff8eae;
-    opacity: 0.5;
-    animation: floatUp 8s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 16px 60px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: Georgia, serif;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(145deg, #160d18, #402039, #1b101d);
 }
 
 .container {
     width: 100%;
     max-width: 550px;
-    text-align: center;
+    margin: 0 auto;
     position: relative;
     z-index: 2;
 }
 
-.small-title {
-    color: #ff9fba;
-    letter-spacing: 4px;
+h1 {
+    font-size: clamp(26px, 7vw, 36px);
+    color: #ffd6e7;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #e8c6d5;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    margin: 65px auto 30px;
+    width: 220px;
+    height: 155px;
+    position: relative;
+    cursor: pointer;
+    perspective: 800px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    background: #d98ca9;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px #0007;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f0b4cb;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c87596;
+    clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+    z-index: 3;
+}
+
+.letter-inside {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    height: 125px;
+    background: #fff5f7;
+    border-radius: 4px;
+    color: #9b526e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    transition: transform 0.9s ease;
+    z-index: 2;
+}
+
+.heart-seal {
+    position: absolute;
+    z-index: 5;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 34px;
+    transition: opacity 0.3s ease;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter-inside {
+    transform: translateY(-95px);
+}
+
+.click-hint {
+    margin-top: 20px;
+    color: #f5c7d9;
+    font-size: 14px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+/* NOTES */
+
+.notes-section {
+    display: none;
+    margin: 55px auto 0;
+    animation: appear 1s ease forwards;
+}
+
+.notes-section.visible {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.note-card {
+    display: none;
+    background: #fff4f7;
+    color: #4a2938;
+    border-radius: 15px;
+    padding: 30px 24px;
+    text-align: left;
+    box-shadow: 0 12px 35px #0005;
+    line-height: 1.9;
+    min-height: 220px;
+}
+
+.note-card.active {
+    display: block;
+    animation: appear 0.5s ease;
+}
+
+.note-number {
+    color: #c16d8c;
     font-size: 12px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 15px;
 }
 
-h1 {
-    font-size: clamp(30px, 7vw, 43px);
-    margin-bottom: 12px;
+.note-card h2 {
+    color: #a94f72;
+    font-size: 23px;
+    margin-top: 0;
 }
 
-.subtitle {
-    color: #d8b8c7;
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-.card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,170,195,0.3);
-    border-radius: 22px;
-    padding: 35px 28px;
-    min-height: 320px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
-    backdrop-filter: blur(12px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.note-number {
-    color: #ff9fba;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.note-title {
-    font-size: 27px;
-    margin-bottom: 22px;
-    color: #ffd6e2;
-}
-
-.note-text {
-    font-size: 17px;
-    line-height: 1.9;
-    color: #f4e6ed;
+.note-card p {
+    font-size: 16px;
     white-space: pre-line;
-}
-
-.heart-icon {
-    font-size: 30px;
-    margin-top: 25px;
 }
 
 .navigation {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
-    margin-top: 28px;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
 }
 
 button {
-    border: 1px solid #ff9fba;
-    background: transparent;
-    color: white;
-    padding: 12px 22px;
+    border: none;
     border-radius: 30px;
+    padding: 12px 23px;
+    font-family: Georgia, serif;
     font-size: 14px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-button:hover {
-    background: #ff9fba;
-    color: #28121e;
+button:active {
+    transform: scale(0.96);
 }
 
-button:disabled {
-    opacity: 0.3;
+.nav-button {
+    background: #e8a7c0;
+    color: #351b29;
+}
+
+.nav-button:hover {
+    background: #ffd0e0;
+}
+
+.nav-button:disabled {
+    opacity: 0.35;
     cursor: not-allowed;
 }
 
-.dots {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    margin-top: 25px;
+.progress {
+    color: #f2c8d9;
+    font-size: 13px;
+    margin: 15px 0;
 }
 
-.dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #765263;
-    transition: 0.3s;
+.closing {
+    display: none;
+    color: #ffd6e7;
+    line-height: 1.8;
+    margin: 35px 0;
+    animation: appear 1s ease;
 }
 
-.dot.active {
-    background: #ff9fba;
-    transform: scale(1.3);
+.closing.visible {
+    display: block;
 }
 
-.footer {
-    margin-top: 30px;
-    color: #b995a6;
+footer {
+    margin-top: 60px;
+    color: #cdaaba;
     font-size: 12px;
-    letter-spacing: 1px;
 }
 
-@media(max-width: 480px) {
-    .card {
-        padding: 30px 22px;
-        min-height: 350px;
+/* Small screens */
+
+@media (max-width: 400px) {
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
-    .note-text {
+    .note-card {
+        padding: 24px 19px;
+    }
+
+    .note-card p {
         font-size: 15px;
     }
 }
+
 </style>
 </head>
 
@@ -184,208 +286,156 @@ button:disabled {
 
 <div class="container">
 
-    <div class="small-title">A letter from my heart</div>
-
-    <h1>For You ❤️</h1>
+    <h1>A Little Something For You ❤️</h1>
 
     <p class="subtitle">
-        There are some things I need you to know.
+        There are a few things I want to tell you.<br>
+        Take your time and read them whenever you're ready.
     </p>
 
-    <div class="card" id="card">
+    <!-- ENVELOPE SCREEN -->
 
-        <div class="note-number" id="number">
-            NOTE 01 / 03
+    <div id="envelopeArea">
+        <div class="envelope-area" onclick="openLetter()">
+            <div class="envelope" id="envelope">
+                <div class="letter-inside">For You ❤️</div>
+                <div class="heart-seal">❤️</div>
+            </div>
         </div>
 
-        <div class="note-title" id="title">
-            I'm Sorry
+        <p class="click-hint">Tap the envelope to open your letter</p>
+    </div>
+
+    <!-- NOTES SCREEN -->
+
+    <section class="notes-section" id="notesSection">
+
+        <h1>My Letters To You 💌</h1>
+
+        <div class="note-card active">
+            <div class="note-number">Letter 01 — I'm Sorry</div>
+            <h2>I'm truly sorry.</h2>
+            <p>
+I know I've made mistakes, and I know that some of my actions have hurt you.
+
+I'm sorry for the times I've made you sad, disappointed you, or made you feel like you weren't important to me.
+
+I don't want to keep repeating the same mistakes and expecting everything to be okay. You deserve better than that, and I want to show you that I can do better.
+            </p>
         </div>
 
-        <div class="note-text" id="message">
-            My love, I know I've made mistakes...
+        <div class="note-card">
+            <div class="note-number">Letter 02 — The Truth</div>
+            <h2>I should have been honest.</h2>
+            <p>
+I'm sorry for the things I've hidden from you.
+
+Even if I never intended to hurt you, I understand that hiding things can damage your trust in me.
+
+I know that saying sorry doesn't automatically fix everything. Trust takes time, honesty, and actions.
+
+I want to become someone you can feel safe being honest with, just as I should have been with you.
+            </p>
         </div>
 
-        <div class="heart-icon">♡</div>
+        <div class="note-card">
+            <div class="note-number">Letter 03 — One More Chance</div>
+            <h2>Can I try again?</h2>
+            <p>
+I still want to be your boyfriend, and I still want to make beautiful memories with you.
 
-    </div>
+I'm not promising that I'll become perfect overnight. But I promise to keep working on myself, to be more honest, and to think about how my actions affect you.
 
-    <div class="navigation">
+I swear on my mother's name that I want to become a better man, not just through my words, but through what I do.
 
-        <button id="previous" onclick="changeNote(-1)">
-            ← Previous
-        </button>
+I hope you'll consider giving me another chance. But I understand that the choice is yours, and I will respect whatever you decide.
+            </p>
+        </div>
 
-        <button id="next" onclick="changeNote(1)">
-            Next →
-        </button>
+        <div class="progress" id="progress">Letter 1 of 3</div>
 
-    </div>
+        <div class="navigation">
+            <button class="nav-button" id="previousButton"
+                onclick="changeNote(-1)" disabled>
+                ← Previous
+            </button>
 
-    <div class="dots" id="dots"></div>
+            <button class="nav-button" id="nextButton"
+                onclick="changeNote(1)">
+                Next →
+            </button>
+        </div>
 
-    <div class="footer">
-        MADE WITH LOVE, JUST FOR YOU ❤️
-    </div>
+        <div class="closing" id="closing">
+            <h2>That's Everything ❤️</h2>
+            <p>
+                Thank you for taking the time to read my letters.<br>
+                No matter what, I genuinely hope you know that<br>
+                you mean a lot to me.
+            </p>
+            <p>With love, always. ❤️</p>
+        </div>
+
+    </section>
+
+    <footer>
+        Made with love ❤️
+    </footer>
 
 </div>
 
 <script>
+let currentNote = 0;
 
-const notes = [
+const notes = document.querySelectorAll(".note-card");
+const progress = document.getElementById("progress");
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const closing = document.getElementById("closing");
 
-{
-    title: "I'm Sorry, My Love",
-    message: `I know I've messed things up more times than I should have.
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const envelopeArea = document.getElementById("envelopeArea");
+    const notesSection = document.getElementById("notesSection");
 
-I'm sorry for the times I've made you sad, for the moments I've disappointed you, and for the things I've done that made you question how much you mean to me.
+    if (notesSection.classList.contains("visible")) return;
 
-I know that being a boyfriend isn't just about saying "I love you". It's about showing it through my actions, understanding your feelings and making you feel appreciated.
-
-I hate knowing that someone I love so much has had to feel hurt because of me.
-
-I'm not going to pretend that I'm perfect. I know I have a lot to work on, and I'm truly sorry for not being the boyfriend you deserve.`
-},
-
-{
-    title: "I'm Sorry for Hiding Things",
-    message: `I'm also sorry for hiding things from you.
-
-I know that keeping things from you can hurt your trust in me, and I understand why you might feel disappointed or upset.
-
-I never intended to hurt you or make you feel like you couldn't trust me. But I understand that my intentions don't erase the way my actions made you feel.
-
-I should have been honest with you from the beginning. You deserve honesty, not excuses or half-truths.
-
-I want to learn to communicate better, be more open with you and make sure that you never have to wonder whether I'm being truthful.`
-},
-
-{
-    title: "Please Give Me a Chance",
-    message: `I'm so sorry, my love.
-
-I really don't want to lose you. I still want us, and I hope you can find it in your heart to consider accepting me back as your boyfriend.
-
-I promise, on my mother's name, that I will do my best to become better. Not just through promises, but through my actions, honesty and the way I treat you every day.
-
-I know I cannot demand forgiveness or expect you to trust me immediately. I know I have to earn that trust again.
-
-Please don't leave without knowing how truly sorry I am and how much I still want to make things right.
-
-I love you. I hope we can have another chance, but I will respect your feelings and your decision.
-
-I'm sorry, from the bottom of my heart. ❤️`
-}
-
-];
-
-let current = 0;
-
-const card = document.getElementById("card");
-const number = document.getElementById("number");
-const title = document.getElementById("title");
-const message = document.getElementById("message");
-const previous = document.getElementById("previous");
-const next = document.getElementById("next");
-const dots = document.getElementById("dots");
-
-function renderNote() {
-
-    card.style.opacity = "0";
-    card.style.transform = "translateX(15px)";
+    envelope.classList.add("open");
 
     setTimeout(() => {
+        envelopeArea.style.display = "none";
+        notesSection.classList.add("visible");
 
-        number.textContent =
-            `NOTE 0${current + 1} / 03`;
-
-        title.textContent = notes[current].title;
-        message.textContent = notes[current].message;
-
-        previous.disabled = current === 0;
-        next.disabled = current === notes.length - 1;
-
-        dots.innerHTML = "";
-
-        notes.forEach((note, index) => {
-
-            const dot = document.createElement("div");
-            dot.className = "dot" +
-                (index === current ? " active" : "");
-
-            dots.appendChild(dot);
-
+        notesSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
-
-        card.style.opacity = "1";
-        card.style.transform = "translateX(0)";
-
-    }, 180);
+    }, 850);
 }
 
 function changeNote(direction) {
+    notes[currentNote].classList.remove("active");
 
-    const newIndex = current + direction;
+    currentNote += direction;
 
-    if (newIndex < 0 || newIndex >= notes.length) {
-        return;
-    }
+    notes[currentNote].classList.add("active");
 
-    current = newIndex;
-    renderNote();
+    progress.textContent =
+        "Letter " + (currentNote + 1) + " of " + notes.length;
 
+    previousButton.disabled = currentNote === 0;
+    nextButton.disabled = currentNote === notes.length - 1;
+
+    closing.classList.toggle(
+        "visible",
+        currentNote === notes.length - 1
+    );
+
+    document.getElementById("notesSection").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
-
-// Mobile swipe support
-
-let touchStartX = 0;
-let touchEndX = 0;
-
-card.addEventListener("touchstart", (event) => {
-    touchStartX = event.changedTouches[0].screenX;
-});
-
-card.addEventListener("touchend", (event) => {
-
-    touchEndX = event.changedTouches[0].screenX;
-
-    const distance = touchStartX - touchEndX;
-
-    if (distance > 50) {
-        changeNote(1);
-    }
-
-    if (distance < -50) {
-        changeNote(-1);
-    }
-
-});
-
-// Floating hearts
-
-function createHeart() {
-
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-    heart.textContent = "♥";
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize =
-        (12 + Math.random() * 20) + "px";
-
-    heart.style.animationDuration =
-        (5 + Math.random() * 6) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 11000);
-}
-
-setInterval(createHeart, 800);
-
-renderNote();
-
 </script>
 
 </body>
