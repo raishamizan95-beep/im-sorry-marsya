@@ -14,6 +14,7 @@
     box-sizing: border-box;
 }
 
+
 body {
     min-height: 100vh;
     font-family: Georgia, serif;
@@ -21,10 +22,12 @@ body {
     color: white;
     display: flex;
     justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    padding: 20px;
+    align-items: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 40px 20px;
 }
+
 
 .heart {
     position: fixed;
